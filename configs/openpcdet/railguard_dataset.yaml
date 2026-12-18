@@ -1,0 +1,72 @@
+# OpenPCDet dataset config for RailGuard (OSDaR23 converted with tools/convert_osdar23.py)
+# Copy to OpenPCDet/tools/cfgs/dataset_configs/  (tools/setup_openpcdet.sh does it for you)
+DATASET: 'CustomDataset'
+DATA_PATH: '../data/railguard'
+
+# x forward 0..102.4 m, y +-25.6 m, z = height above ground (-1..5 m) because points are ground-normalised
+POINT_CLOUD_RANGE: [0.0, -25.6, -1.0, 102.4, 25.6, 5.0]
+
+MAP_CLASS_TO_KITTI: {
+    'Person': 'Pedestrian',
+    'Animal': 'Cyclist',
+    'RoadVehicle': 'Car',
+}
+
+DATA_SPLIT: {
+    'train': train,
+    'test': val
+}
+
+INFO_PATH: {
+    'train': [custom_infos_train.pkl],
+    'test': [custom_infos_val.pkl],
+}
+
+POINT_FEATURE_ENCODING: {
+    encoding_type: absolute_coordinates_encoding,
+    used_feature_list: ['x', 'y', 'z', 'intensity'],
+    src_feature_list: ['x', 'y', 'z', 'intensity'],
+}
+
+DATA_AUGMENTOR:
+    DISABLE_AUG_LIST: ['placeholder']
+    AUG_CONFIG_LIST:
+        - NAME: gt_sampling
+          USE_ROAD_PLANE: False
+          DB_INFO_PATH:
+              - custom_dbinfos_train.pkl
+          PREPARE: {
+             filter_by_min_points: ['Person:5', 'Animal:5', 'RoadVehicle:5'],
+          }
+          SAMPLE_GROUPS: ['Person:10', 'Animal:10', 'RoadVehicle:5']
+          NUM_POINT_FEATURES: 4
+          DATABASE_WITH_FAKELIDAR: False
+          REMOVE_EXTRA_WIDTH: [0.0, 0.0, 0.0]
+          LIMIT_WHOLE_SCENE: True
+
+        - NAME: random_world_flip
+          ALONG_AXIS_LIST: ['x']          # mirror left/right (y -> -y); never flip forward/backward
+
+        - NAME: random_world_rotation
+          WORLD_ROT_ANGLE: [-0.087, 0.087]  # +-5 deg only: the LiDAR always looks along the track
+
+        - NAME: random_world_scaling
+          WORLD_SCALE_RANGE: [0.95, 1.05]
+
+DATA_PROCESSOR:
+    - NAME: mask_points_and_boxes_outside_range
+      REMOVE_OUTSIDE_BOXES: True
+
+    - NAME: shuffle_points
+      SHUFFLE_ENABLED: {
+        'train': True,
+        'test': False
+      }
+
+    - NAME: transform_points_to_voxels
+      VOXEL_SIZE: [0.16, 0.16, 6.0]
+      MAX_POINTS_PER_VOXEL: 32
+      MAX_NUMBER_OF_VOXELS: {
+        'train': 20000,
+        'test': 40000
+      }

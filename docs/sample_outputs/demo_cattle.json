@@ -1,0 +1,62 @@
+{
+  "overall": "RED",
+  "speed_kmph": 80.0,
+  "stopping_distance_m": 364.2,
+  "track_confidence": 0.77,
+  "rails_seen_up_to_m": 140.0,
+  "num_points": 42528,
+  "timings_ms": {
+    "preprocess": 20.7,
+    "ground": 16.6,
+    "rails": 5.1,
+    "detect": 12.3,
+    "risk": 0.7,
+    "total": 55.4
+  },
+  "alerts": [
+    {
+      "level": "RED",
+      "class": "Animal",
+      "score": 0.5,
+      "zone": "corridor",
+      "distance_m": 54.2,
+      "lateral_m": 0.01,
+      "ttc_s": 2.4,
+      "can_stop": false,
+      "size_lwh": [
+        2.28,
+        0.58,
+        1.13
+      ],
+      "reason": "obstacle inside clearance corridor - beyond braking capability, sound horn / emergency brake"
+    },
+    {
+      "level": "RED",
+      "class": "Animal",
+      "score": 0.5,
+      "zone": "corridor",
+      "distance_m": 61.6,
+      "lateral_m": 0.12,
+      "ttc_s": 2.8,
+      "can_stop": false,
+      "size_lwh": [
+        2.13,
+        0.6,
+        1.1
+      ],
+      "reason": "obstacle inside clearance corridor - beyond braking capability, sound horn / emergency brake"
+    }
+  ],
+  "ground_truth": [
+    {
+      "label": "Animal",
+      "x": 55,
+      "lateral": 0.3
+    },
+    {
+      "label": "Animal",
+      "x": 62,
+      "lateral": -0.9
+    }
+  ]
+}

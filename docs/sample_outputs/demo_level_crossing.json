@@ -1,0 +1,62 @@
+{
+  "overall": "RED",
+  "speed_kmph": 80.0,
+  "stopping_distance_m": 364.2,
+  "track_confidence": 0.77,
+  "rails_seen_up_to_m": 140.0,
+  "num_points": 42589,
+  "timings_ms": {
+    "preprocess": 19.7,
+    "ground": 15.4,
+    "rails": 4.7,
+    "detect": 4.1,
+    "risk": 0.8,
+    "total": 44.7
+  },
+  "alerts": [
+    {
+      "level": "RED",
+      "class": "RoadVehicle",
+      "score": 0.5,
+      "zone": "corridor",
+      "distance_m": 94.1,
+      "lateral_m": 0.13,
+      "ttc_s": 4.2,
+      "can_stop": false,
+      "size_lwh": [
+        4.21,
+        1.83,
+        1.25
+      ],
+      "reason": "obstacle inside clearance corridor - beyond braking capability, sound horn / emergency brake"
+    },
+    {
+      "level": "AMBER",
+      "class": "Person",
+      "score": 0.5,
+      "zone": "buffer",
+      "distance_m": 29.8,
+      "lateral_m": 2.9,
+      "ttc_s": 1.3,
+      "can_stop": false,
+      "size_lwh": [
+        0.4,
+        0.4,
+        1.64
+      ],
+      "reason": "person close to the track - may enter - beyond braking capability, sound horn / emergency brake"
+    }
+  ],
+  "ground_truth": [
+    {
+      "label": "RoadVehicle",
+      "x": 95,
+      "lateral": 0.0
+    },
+    {
+      "label": "Person",
+      "x": 30,
+      "lateral": -3.1
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "overall": "GREEN",
+  "speed_kmph": 80.0,
+  "stopping_distance_m": 364.2,
+  "track_confidence": 0.77,
+  "rails_seen_up_to_m": 140.0,
+  "num_points": 42121,
+  "timings_ms": {
+    "preprocess": 19.2,
+    "ground": 15.4,
+    "rails": 4.6,
+    "detect": 587.4,
+    "risk": 0.8,
+    "total": 627.5
+  },
+  "alerts": [],
+  "ground_truth": []
+}

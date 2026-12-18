@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RailGuard – LiDAR track obstacle detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div class="brand">🚆 <b>RailGuard</b> <span>LiDAR track obstacle detection · Indian Railways prototype</span></div>
+  <a href="/api/health" class="muted">API</a>
+</header>
+
+<main>
+  <form id="controls">
+    <h3>Input</h3>
+    <label>Synthetic scenario
+      <select name="scenario">
+        {% for s in scenarios %}<option value="{{ s }}" {% if s == 'mixed' %}selected{% endif %}>{{ s }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Seed <input type="number" name="seed" value="0" min="0" max="10000"></label>
+    <label>Track curvature <output id="o_curv">0.0004</output>
+      <input type="range" name="curvature" min="-0.0008" max="0.0008" step="0.0001" value="0.0004"
+             oninput="o_curv.value=this.value"></label>
+    <label>…or upload a scan (.pcd .bin .npy)
+      <input type="file" name="scan" accept=".pcd,.bin,.npy,.npz"></label>
+
+    <h3>Conditions</h3>
+    <label>Train speed <output id="o_speed">80</output> km/h
+      <input type="range" name="speed" min="10" max="160" step="5" value="80" oninput="o_speed.value=this.value"></label>
+    <label>Fog visibility
+      <select name="fog">
+        <option value="0" selected>clear</option><option>500</option><option>300</option><option>200</option>
+        <option>150</option><option>100</option><option>80</option><option>50</option>
+      </select></label>
+
+    <h3>Corridor</h3>
+    <label>Half-width <output id="o_hw">2.2</output> m
+      <input type="range" name="half_width" min="1.5" max="3.5" step="0.1" value="2.2" oninput="o_hw.value=this.value"></label>
+    <label>Buffer <output id="o_buf">1.5</output> m
+      <input type="range" name="buffer" min="0" max="4" step="0.5" value="1.5" oninput="o_buf.value=this.value"></label>
+    <label>Detector
+      <select name="detector"><option value="cluster" selected>cluster (no GPU)</option>
+        <option value="pointpillars">PointPillars (trained model)</option></select></label>
+
+    <button type="submit" id="run">Analyse scan</button>
+  </form>
+
+  <section id="results">
+    <div class="cards">
+      <div class="card" id="status-card"><small>Status</small><div id="status">–</div></div>
+      <div class="card"><small>Stopping distance</small><div id="stop">–</div></div>
+      <div class="card"><small>Track confidence</small><div id="conf">–</div></div>
+      <div class="card"><small>Latency</small><div id="lat">–</div></div>
+    </div>
+    <div id="error" class="error" hidden></div>
+    <div class="plot"><img id="bev" alt="bird's-eye view of the LiDAR scan"></div>
+    <h3>Alerts <span id="n_alerts" class="muted"></span></h3>
+    <table>
+      <thead><tr><th>Level</th><th>Class</th><th>Zone</th><th>Distance (m)</th><th>Lateral (m)</th>
+        <th>TTC (s)</th><th>Can stop</th><th>Reason</th></tr></thead>
+      <tbody id="alerts"></tbody>
+    </table>
+    <details><summary>Raw JSON</summary><pre id="raw"></pre></details>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

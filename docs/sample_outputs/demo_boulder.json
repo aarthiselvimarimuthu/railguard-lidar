@@ -1,0 +1,41 @@
+{
+  "overall": "RED",
+  "speed_kmph": 80.0,
+  "stopping_distance_m": 364.2,
+  "track_confidence": 0.77,
+  "rails_seen_up_to_m": 140.0,
+  "num_points": 42487,
+  "timings_ms": {
+    "preprocess": 19.5,
+    "ground": 14.8,
+    "rails": 4.4,
+    "detect": 3.7,
+    "risk": 0.7,
+    "total": 43.1
+  },
+  "alerts": [
+    {
+      "level": "RED",
+      "class": "Unknown",
+      "score": 0.4,
+      "zone": "corridor",
+      "distance_m": 44.5,
+      "lateral_m": 0.0,
+      "ttc_s": 2.0,
+      "can_stop": false,
+      "size_lwh": [
+        1.05,
+        0.85,
+        0.4
+      ],
+      "reason": "obstacle inside clearance corridor - beyond braking capability, sound horn / emergency brake"
+    }
+  ],
+  "ground_truth": [
+    {
+      "label": "Unknown",
+      "x": 45,
+      "lateral": 0.2
+    }
+  ]
+}

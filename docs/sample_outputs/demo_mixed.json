@@ -1,0 +1,125 @@
+{
+  "overall": "RED",
+  "speed_kmph": 80.0,
+  "stopping_distance_m": 364.2,
+  "track_confidence": 0.77,
+  "rails_seen_up_to_m": 140.0,
+  "num_points": 42755,
+  "timings_ms": {
+    "preprocess": 25.4,
+    "ground": 17.9,
+    "rails": 5.2,
+    "detect": 739.5,
+    "risk": 1.4,
+    "total": 789.3
+  },
+  "alerts": [
+    {
+      "level": "RED",
+      "class": "Animal",
+      "score": 0.5,
+      "zone": "corridor",
+      "distance_m": 59.2,
+      "lateral_m": 0.02,
+      "ttc_s": 2.7,
+      "can_stop": false,
+      "size_lwh": [
+        2.3,
+        0.57,
+        1.16
+      ],
+      "reason": "obstacle inside clearance corridor - beyond braking capability, sound horn / emergency brake"
+    },
+    {
+      "level": "RED",
+      "class": "Unknown",
+      "score": 0.4,
+      "zone": "corridor",
+      "distance_m": 79.5,
+      "lateral_m": 0.03,
+      "ttc_s": 3.6,
+      "can_stop": false,
+      "size_lwh": [
+        1.02,
+        0.71,
+        0.34
+      ],
+      "reason": "obstacle inside clearance corridor - beyond braking capability, sound horn / emergency brake"
+    },
+    {
+      "level": "RED",
+      "class": "Animal",
+      "score": 0.5,
+      "zone": "corridor",
+      "distance_m": 114.1,
+      "lateral_m": 0.48,
+      "ttc_s": 5.1,
+      "can_stop": false,
+      "size_lwh": [
+        1.42,
+        0.87,
+        1.18
+      ],
+      "reason": "obstacle inside clearance corridor - beyond braking capability, sound horn / emergency brake"
+    },
+    {
+      "level": "AMBER",
+      "class": "Person",
+      "score": 0.5,
+      "zone": "buffer",
+      "distance_m": 31.8,
+      "lateral_m": 2.8,
+      "ttc_s": 1.4,
+      "can_stop": false,
+      "size_lwh": [
+        0.4,
+        0.4,
+        1.45
+      ],
+      "reason": "person close to the track - may enter - beyond braking capability, sound horn / emergency brake"
+    },
+    {
+      "level": "GREEN",
+      "class": "Person",
+      "score": 0.5,
+      "zone": "outside",
+      "distance_m": 24.8,
+      "lateral_m": 6.3,
+      "ttc_s": 1.1,
+      "can_stop": false,
+      "size_lwh": [
+        0.4,
+        0.4,
+        1.53
+      ],
+      "reason": "clear of corridor"
+    }
+  ],
+  "ground_truth": [
+    {
+      "label": "Animal",
+      "x": 60,
+      "lateral": 0.4
+    },
+    {
+      "label": "Person",
+      "x": 32,
+      "lateral": 3.0
+    },
+    {
+      "label": "RoadVehicle",
+      "x": 115,
+      "lateral": 0.5
+    },
+    {
+      "label": "Unknown",
+      "x": 80,
+      "lateral": -0.4
+    },
+    {
+      "label": "Person",
+      "x": 25,
+      "lateral": -6.5
+    }
+  ]
+}

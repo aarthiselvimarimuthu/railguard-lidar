@@ -1,0 +1,41 @@
+{
+  "overall": "AMBER",
+  "speed_kmph": 80.0,
+  "stopping_distance_m": 364.2,
+  "track_confidence": 0.77,
+  "rails_seen_up_to_m": 140.0,
+  "num_points": 42509,
+  "timings_ms": {
+    "preprocess": 19.8,
+    "ground": 15.6,
+    "rails": 4.8,
+    "detect": 3.9,
+    "risk": 0.8,
+    "total": 45.0
+  },
+  "alerts": [
+    {
+      "level": "AMBER",
+      "class": "Person",
+      "score": 0.5,
+      "zone": "buffer",
+      "distance_m": 37.8,
+      "lateral_m": 2.8,
+      "ttc_s": 1.7,
+      "can_stop": false,
+      "size_lwh": [
+        0.4,
+        0.39,
+        1.41
+      ],
+      "reason": "person close to the track - may enter - beyond braking capability, sound horn / emergency brake"
+    }
+  ],
+  "ground_truth": [
+    {
+      "label": "Person",
+      "x": 38,
+      "lateral": 3.0
+    }
+  ]
+}

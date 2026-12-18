@@ -1,0 +1,59 @@
+# RailGuard main configuration
+# All distances in metres, sensor frame: x = forward (direction of travel), y = left, z = up.
+
+preprocess:
+  min_range: 2.0            # drop returns from the locomotive itself
+  max_range: 200.0
+  remove_clutter: true      # fog backscatter / rain / dust filter (near range only)
+  clutter_near_range: 25.0
+  clutter_radius: 0.5
+  clutter_min_neighbors: 4
+
+ground:
+  cell_size: 2.0            # BEV grid cell for local ground plane fitting
+  ground_thresh: 0.12       # points within this height of local ground are "ground"
+  max_ground_jump: 0.3      # cells higher than neighbourhood median + this are treated as objects
+  use_patchworkpp: false    # true -> use pypatchworkpp if installed (better on real data)
+
+track:
+  gauge_m: 1.676            # Indian Railways broad gauge (inner rail faces)
+  rail_head_width_m: 0.074  # approx head width; rail centre separation = gauge + head width
+  rail_height_min: 0.05     # rail top above local ground (ballast)
+  rail_height_max: 0.28
+  rail_intensity_min: null  # absolute threshold; null -> use percentile below
+  rail_intensity_percentile: 70
+  x_bin: 2.0                # slice length used while tracking rails forward
+  x_max: 140.0
+  search_window: 0.35       # lateral search window around predicted rail position
+  min_points_per_bin: 2
+  poly_degree: 2
+
+corridor:
+  # Half-width of the "danger tube" around the track centre line.
+  # Derive this from the Indian Railways Schedule of Dimensions (max moving dimension)
+  # plus a safety margin for your use case. 2.2 m is a placeholder - VERIFY it.
+  half_width_m: 2.2
+  height_min_m: 0.25        # ignore anything lower (ballast, rails, sleepers)
+  height_max_m: 5.5         # ignore anything above (bridges, OHE wires)
+  buffer_m: 1.5             # extra zone beside the corridor for people / animals
+  min_intrusion_points: 3
+
+detector:
+  type: cluster             # "cluster" (no GPU, works out of the box) or "pointpillars"
+  cluster:
+    eps: 0.7
+    min_samples: 6
+    max_lateral_m: 9.0      # only cluster points this close to the track centre line
+  pointpillars:
+    cfg_file: configs/openpcdet/pointpillar_railguard.yaml
+    ckpt: checkpoints/pointpillar_railguard.pth
+    score_thresh: 0.35
+
+risk:
+  train_speed_kmph: 80
+  decel_mps2: 0.8           # emergency braking deceleration (set for your rolling stock)
+  reaction_time_s: 2.5
+  red_ttc_s: 15.0           # obstacle in corridor and time-to-collision below this -> RED
+  amber_ttc_s: 30.0         # person / animal in buffer zone below this -> AMBER
+  watch_classes: [Person, Animal]
+  ignore_classes: [Infrastructure]
